@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技小分队项目展示页</title>
+  <style>
+    :root {
+      --bg: #f4f0e8;
+      --paper: #fffdf8;
+      --ink: #1f2a2e;
+      --muted: #5d6a6f;
+      --brand: #0f766e;
+      --brand-deep: #124c4a;
+      --accent: #c98b2f;
+      --line: #d9d2c5;
+      --shadow: 0 18px 40px rgba(31, 42, 46, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(201, 139, 47, 0.15), transparent 30%),
+        linear-gradient(180deg, #f7f4ee 0%, #f1ebe0 100%);
+      line-height: 1.7;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 24px 72px;
+      background:
+        linear-gradient(135deg, rgba(15, 118, 110, 0.96), rgba(18, 76, 74, 0.92)),
+        linear-gradient(135deg, #0f766e, #124c4a);
+      color: #fff;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -120px -160px auto;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      filter: blur(8px);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 28px;
+      align-items: end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 18px 0 16px;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.08;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 760px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 17px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 600;
+    }
+
+    .meta-item span {
+      display: block;
+      margin-top: 4px;
+      font-size: 16px;
+    }
+
+    main {
+      padding: 28px 0 64px;
+    }
+
+    .section {
+      margin-top: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 28px;
+      color: var(--brand-deep);
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 22px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fffef9 0%, #f8f3ea 100%);
+      border: 1px solid #e6dccb;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      color: var(--brand-deep);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .dual {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      background: #fffefa;
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      color: var(--brand-deep);
+      font-size: 22px;
+    }
+
+    .panel ul,
+    .timeline ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .panel li,
+    .timeline li {
+      margin: 10px 0;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .time-step {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 18px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: #f8f4ec;
+      border: 1px solid #e7dece;
+    }
+
+    .time-step strong {
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .time-step span {
+      color: var(--muted);
+    }
+
+    .highlight {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      padding: 20px;
+      background: linear-gradient(180deg, #124c4a, #0e3634);
+      color: #fff;
+      border-radius: 22px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 500;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      background: #fbf6ee;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 0 0 56px;
+    }
+
+    .footer-box {
+      background: #1f2a2e;
+      color: rgba(255, 255, 255, 0.8);
+      border-radius: 26px;
+      padding: 24px 28px;
+    }
+
+    .footer-box h2 {
+      margin: 0 0 10px;
+      color: #fff;
+      font-size: 24px;
+    }
+
+    .footer-box p {
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .cards,
+      .dual,
+      .highlight {
+        grid-template-columns: 1fr;
+      }
+
+      .time-step {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">云南开放大学 · 科技小分队基础展示页</div>
+        <h1>产教融合协同创新<br>科技小分队项目展示</h1>
+        <p>
+          本页面基于现有合作协议与建设任务书整理，作为项目对外展示的基础版首页，
+          用于概览项目背景、合作关系、建设目标、阶段安排与经费情况。
+        </p>
+      </div>
+      <aside class="hero-card">
+        <h2>项目速览</h2>
+        <div class="meta-list">
+          <div class="meta-item">
+            <strong>建设主题</strong>
+            <span>科技小分队建设与校企协同合作</span>
+          </div>
+          <div class="meta-item">
+            <strong>建设周期</strong>
+            <span>2025 年 11 月至 2027 年 11 月</span>
+          </div>
+          <div class="meta-item">
+            <strong>主要文件</strong>
+            <span>合作协议、建设任务书</span>
+          </div>
+          <div class="meta-item">
+            <strong>展示用途</strong>
+            <span>项目介绍、汇报预览、后续官网雏形</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section">
+      <div class="section-header">
+        <h2>项目概况</h2>
+        <p>围绕学校与企业协同创新、技术攻关和成果转化需求，建设面向应用场景的科技小分队。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>合作协议信息</h3>
+          <p>
+            已有盖章协议显示，项目采用“学校 + 企业”合作模式，
+            聚焦科技小分队建设、技术服务与成果转化落地。
+          </p>
+        </article>
+        <article class="card">
+          <h3>建设任务书信息</h3>
+          <p>
+            任务书样稿展示了团队建设、研究任务、成员分工、预算安排、
+            审批流程等完整申报与执行框架。
+          </p>
+        </article>
+        <article class="card">
+          <h3>页面当前定位</h3>
+          <p>
+            这是一个基础版单页网页，先把现有材料转成可视化展示内容，
+            便于后续继续扩展为正式官网或项目专题页。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>合作单位</h2>
+        <p>根据现有材料整理，不同文件中的团队名称和企业名称并不完全一致，可在正式发布前统一校对。</p>
+      </div>
+      <div class="dual">
+        <article class="panel">
+          <h3>合作协议封面信息</h3>
+          <ul>
+            <li>团队名称：地理信息技术服务科技小分队</li>
+            <li>甲方：云南开放大学</li>
+            <li>乙方：昆明墨卡托地理信息技术有限公司</li>
+            <li>签订地点：云南开放大学</li>
+            <li>协议有效期：2025 年 11 月至 2028 年 6 月</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>建设任务书封面信息</h3>
+          <ul>
+            <li>小分队名称：磁芯芯盾</li>
+            <li>依托部门：人工智能应用技术学院</li>
+            <li>合作企业：四川研瑞电子科技有限公司</li>
+            <li>队长：杨俊</li>
+            <li>填表日期：2025 年 12 月 5 日</li>
+          </ul>
+        </article>
+      </div>
+      <div class="note">
+        当前页面保留了两份原始材料中的关键信息，适合作为“资料汇总展示页”。如果你后面要做正式官网，
+        我可以再帮你统一成一个确定版本，只保留最终团队名称、单位名称和时间线。
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>建设任务</h2>
+        <p>任务书中体现了项目从技术研究、应用验证到成果沉淀的完整过程。</p>
+      </div>
+      <div class="dual">
+        <article class="panel">
+          <h3>核心方向</h3>
+          <ul>
+            <li>围绕关键器件、材料与应用问题开展联合攻关。</li>
+            <li>结合企业真实需求，推动技术方案设计与验证。</li>
+            <li>形成可复制的工艺文件、检测流程与成果材料。</li>
+            <li>促进科研成果转化、平台建设与项目申报。</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>成员协同</h3>
+          <ul>
+            <li>校内教师负责项目统筹、技术路线设计和数据分析。</li>
+            <li>企业成员负责需求对接、应用验证和生产反馈。</li>
+            <li>团队成员分工覆盖算法优化、实验分析、工艺支撑等环节。</li>
+            <li>整体体现“产学研用”协同推进模式。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>阶段安排</h2>
+        <p>依据任务书中的时间节点整理为更直观的阶段流程。</p>
+      </div>
+      <div class="timeline">
+        <div class="time-step">
+          <strong>2025.11 - 2026.06</strong>
+          <span>开展配方设计、理论分析与前期技术路线论证，形成第一阶段方案。</span>
+        </div>
+        <div class="time-step">
+          <strong>2026.07 - 2026.09</strong>
+          <span>结合企业应用场景进行验证测试，推进技术方案与生产需求匹配。</span>
+        </div>
+        <div class="time-step">
+          <strong>2026.10 - 2027.10</strong>
+          <span>形成工艺文件、检验流程、总结材料等成果，支撑项目结题与推广。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>经费与成果</h2>
+        <p>页面先保留你现有材料中的预算与成果信息，便于汇报展示。</p>
+      </div>
+      <div class="highlight">
+        <div class="stat">
+          <strong>到账经费</strong>
+          <span>10 万</span>
+        </div>
+        <div class="stat">
+          <strong>学校配套</strong>
+          <span>10 万</span>
+        </div>
+        <div class="stat">
+          <strong>预算合计</strong>
+          <span>20 万</span>
+        </div>
+        <div class="stat">
+          <strong>团队人数</strong>
+          <span>10 人</span>
+        </div>
+      </div>
+      <div class="note">
+        材料中还提到成果目标、论文检索、专利、平台申报、科技奖励和成果转化等指标。
+        如果你要，我可以把这一部分继续做成单独的“量化目标”板块。
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-box">
+      <h2>下一步可继续完善</h2>
+      <p>
+        这个基础版已经可以直接打开预览。后续我们可以继续加入学校 logo、项目图片、
+        更正式的单位介绍、团队成员展示、下载附件按钮，以及适合汇报的大屏展示样式。
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
