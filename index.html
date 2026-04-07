@@ -3,275 +3,465 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>科技小分队项目展示页</title>
+  <title>张明宝 | 个人主页</title>
   <style>
     :root {
-      --bg: #f4f0e8;
-      --paper: #fffdf8;
-      --ink: #1f2a2e;
-      --muted: #5d6a6f;
-      --brand: #0f766e;
-      --brand-deep: #124c4a;
-      --accent: #c98b2f;
-      --line: #d9d2c5;
-      --shadow: 0 18px 40px rgba(31, 42, 46, 0.12);
+      --bg: #f6f1e8;
+      --surface: rgba(255, 252, 246, 0.92);
+      --surface-strong: #fffdf8;
+      --ink: #1a2528;
+      --muted: #5b666a;
+      --brand: #0f6c64;
+      --brand-2: #17433f;
+      --accent: #c78b31;
+      --line: rgba(26, 37, 40, 0.1);
+      --shadow: 0 20px 45px rgba(25, 37, 40, 0.12);
+      --radius-xl: 32px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1180px;
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
       color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.75;
       background:
-        radial-gradient(circle at top left, rgba(201, 139, 47, 0.15), transparent 30%),
-        linear-gradient(180deg, #f7f4ee 0%, #f1ebe0 100%);
-      line-height: 1.7;
+        radial-gradient(circle at top right, rgba(199, 139, 49, 0.15), transparent 25%),
+        radial-gradient(circle at left center, rgba(15, 108, 100, 0.08), transparent 30%),
+        linear-gradient(180deg, #f8f4ed 0%, #efe7da 100%);
     }
 
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 88px 24px 72px;
-      background:
-        linear-gradient(135deg, rgba(15, 118, 110, 0.96), rgba(18, 76, 74, 0.92)),
-        linear-gradient(135deg, #0f766e, #124c4a);
-      color: #fff;
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: auto -120px -160px auto;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      filter: blur(8px);
+    img {
+      max-width: 100%;
+      display: block;
     }
 
     .wrap {
-      width: min(1120px, calc(100% - 32px));
+      width: min(var(--max), calc(100% - 32px));
       margin: 0 auto;
+    }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(246, 241, 232, 0.75);
+      border-bottom: 1px solid rgba(26, 37, 40, 0.06);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 14px 0;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--brand));
+      box-shadow: 0 0 0 8px rgba(15, 108, 100, 0.08);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(15, 108, 100, 0.08);
+      color: var(--brand-2);
+    }
+
+    .hero {
+      padding: 72px 0 36px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 28px;
-      align-items: end;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .surface {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+    }
+
+    .hero-main {
       position: relative;
-      z-index: 1;
+      overflow: hidden;
+      padding: 38px;
+      background:
+        linear-gradient(135deg, rgba(15, 108, 100, 0.96), rgba(23, 67, 63, 0.96)),
+        linear-gradient(135deg, #0f6c64, #17433f);
+      color: #fff;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -70px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
       padding: 8px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      font-size: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 13px;
       letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     h1 {
-      margin: 18px 0 16px;
-      font-size: clamp(36px, 6vw, 64px);
-      line-height: 1.08;
+      margin: 18px 0 14px;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.04;
     }
 
-    .hero p {
-      margin: 0;
+    .hero-title {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-subtitle {
       max-width: 760px;
-      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+      color: rgba(255, 255, 255, 0.86);
       font-size: 17px;
+      position: relative;
+      z-index: 1;
     }
 
-    .hero-card {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 24px;
-      padding: 24px;
-      backdrop-filter: blur(12px);
-      box-shadow: var(--shadow);
+    .tag-list,
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .hero-card h2 {
-      margin: 0 0 14px;
-      font-size: 20px;
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 13px;
+      position: relative;
+      z-index: 1;
     }
 
-    .meta-list {
+    .hero-side {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-side h2 {
+      margin: 0;
+      font-size: 22px;
+      color: var(--brand-2);
+    }
+
+    .meta-grid {
       display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
+    }
+
+    .meta-item {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 108, 100, 0.05);
+      border: 1px solid rgba(15, 108, 100, 0.08);
     }
 
     .meta-item strong {
       display: block;
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.72);
+      color: var(--muted);
+      font-size: 12px;
       font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
     .meta-item span {
       display: block;
-      margin-top: 4px;
+      margin-top: 6px;
       font-size: 16px;
+      color: var(--ink);
+    }
+
+    .quick-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .quick-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .quick-link span:last-child {
+      color: var(--brand);
+      font-weight: 700;
     }
 
     main {
-      padding: 28px 0 64px;
+      padding-bottom: 56px;
     }
 
     .section {
       margin-top: 24px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      padding: 28px;
-      box-shadow: var(--shadow);
+      padding: 30px;
     }
 
-    .section-header {
+    .section-head {
       display: flex;
       justify-content: space-between;
-      gap: 16px;
       align-items: end;
+      gap: 16px;
       margin-bottom: 22px;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--line);
     }
 
-    .section-header h2 {
+    .section-head h2 {
       margin: 0;
-      font-size: 28px;
-      color: var(--brand-deep);
+      font-size: 30px;
+      color: var(--brand-2);
     }
 
-    .section-header p {
+    .section-head p {
       margin: 0;
       color: var(--muted);
       max-width: 560px;
     }
 
-    .cards {
+    .intro-grid,
+    .stats-grid,
+    .two-col,
+    .three-col {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
+    }
+
+    .intro-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 18px;
+    }
+
+    .stat-box {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #fffefc 0%, #f6efe4 100%);
+      border: 1px solid #eadfce;
+    }
+
+    .stat-box strong {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat-box span {
+      display: block;
+      margin-top: 8px;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--brand-2);
     }
 
     .card {
       padding: 22px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, #fffef9 0%, #f8f3ea 100%);
-      border: 1px solid #e6dccb;
+      border-radius: var(--radius-lg);
+      background: #fffdfa;
+      border: 1px solid var(--line);
     }
 
     .card h3 {
-      margin: 0 0 10px;
-      font-size: 19px;
-      color: var(--brand-deep);
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--brand-2);
     }
 
-    .card p {
-      margin: 0;
+    .card p,
+    .card li {
       color: var(--muted);
     }
 
-    .dual {
+    .list {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
-    .panel {
+    .timeline-item,
+    .entry-item,
+    .achievement-item,
+    .link-card {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: #fffdfa;
       border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 24px;
-      background: #fffefa;
     }
 
-    .panel h3 {
-      margin: 0 0 12px;
-      color: var(--brand-deep);
-      font-size: 22px;
+    .timeline-item + .timeline-item,
+    .entry-item + .entry-item,
+    .achievement-item + .achievement-item {
+      margin-top: 14px;
     }
 
-    .panel ul,
-    .timeline ul {
+    .entry-top,
+    .timeline-top,
+    .achievement-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 8px;
+    }
+
+    .entry-title,
+    .timeline-title,
+    .achievement-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brand-2);
+    }
+
+    .entry-meta,
+    .timeline-meta,
+    .achievement-meta {
+      color: var(--accent);
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .entry-subtitle {
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .bullet-list {
       margin: 0;
       padding-left: 20px;
-      color: var(--muted);
     }
 
-    .panel li,
-    .timeline li {
-      margin: 10px 0;
-    }
-
-    .timeline {
-      display: grid;
-      gap: 16px;
-    }
-
-    .time-step {
-      display: grid;
-      grid-template-columns: 170px 1fr;
-      gap: 18px;
-      padding: 18px 20px;
-      border-radius: 20px;
-      background: #f8f4ec;
-      border: 1px solid #e7dece;
-    }
-
-    .time-step strong {
-      color: var(--accent);
-      font-size: 18px;
-    }
-
-    .time-step span {
-      color: var(--muted);
-    }
-
-    .highlight {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    .stat {
-      padding: 20px;
-      background: linear-gradient(180deg, #124c4a, #0e3634);
-      color: #fff;
-      border-radius: 22px;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.72);
-      font-weight: 500;
-    }
-
-    .stat span {
-      display: block;
+    .bullet-list li + li {
       margin-top: 8px;
-      font-size: 30px;
-      font-weight: 700;
     }
 
-    .note {
-      margin-top: 18px;
-      padding: 18px 20px;
-      border-left: 4px solid var(--accent);
-      border-radius: 14px;
-      background: #fbf6ee;
-      color: var(--muted);
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(15, 108, 100, 0.08);
+      color: var(--brand-2);
+      font-size: 14px;
+      border: 1px solid rgba(15, 108, 100, 0.12);
+    }
+
+    .two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .three-col {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .link-card a {
+      color: var(--brand);
+      word-break: break-all;
+    }
+
+    .update-box {
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #1c2d30, #153a36);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .update-box h3 {
+      margin: 0 0 10px;
+      color: #fff;
+    }
+
+    .update-box code {
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
     }
 
     footer {
@@ -279,226 +469,386 @@
     }
 
     .footer-box {
-      background: #1f2a2e;
-      color: rgba(255, 255, 255, 0.8);
-      border-radius: 26px;
-      padding: 24px 28px;
+      padding: 22px 26px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 253, 248, 0.7);
+      border: 1px solid rgba(26, 37, 40, 0.08);
+      color: var(--muted);
     }
 
-    .footer-box h2 {
-      margin: 0 0 10px;
-      color: #fff;
-      font-size: 24px;
-    }
-
-    .footer-box p {
-      margin: 0;
-    }
-
-    @media (max-width: 900px) {
+    @media (max-width: 980px) {
       .hero-grid,
-      .cards,
-      .dual,
-      .highlight {
+      .intro-grid,
+      .stats-grid,
+      .two-col,
+      .three-col {
         grid-template-columns: 1fr;
       }
 
-      .time-step {
-        grid-template-columns: 1fr;
-      }
-
-      .section-header {
-        align-items: start;
+      .entry-top,
+      .timeline-top,
+      .achievement-top,
+      .section-head,
+      .nav-inner {
         flex-direction: column;
+        align-items: start;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">云南开放大学 · 科技小分队基础展示页</div>
-        <h1>产教融合协同创新<br>科技小分队项目展示</h1>
-        <p>
-          本页面基于现有合作协议与建设任务书整理，作为项目对外展示的基础版首页，
-          用于概览项目背景、合作关系、建设目标、阶段安排与经费情况。
-        </p>
+  <nav class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand-mark" href="#top">
+        <span class="brand-dot"></span>
+        <span id="nav-name">个人主页</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">简介</a>
+        <a href="#experience">经历</a>
+        <a href="#projects">成果</a>
+        <a href="#publications">著作与论文</a>
+        <a href="#roles">社会兼职</a>
+        <a href="#links">项目链接</a>
       </div>
-      <aside class="hero-card">
-        <h2>项目速览</h2>
-        <div class="meta-list">
-          <div class="meta-item">
-            <strong>建设主题</strong>
-            <span>科技小分队建设与校企协同合作</span>
-          </div>
-          <div class="meta-item">
-            <strong>建设周期</strong>
-            <span>2025 年 11 月至 2027 年 11 月</span>
-          </div>
-          <div class="meta-item">
-            <strong>主要文件</strong>
-            <span>合作协议、建设任务书</span>
-          </div>
-          <div class="meta-item">
-            <strong>展示用途</strong>
-            <span>项目介绍、汇报预览、后续官网雏形</span>
-          </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <section class="hero-card hero-main">
+        <div class="eyebrow" id="hero-eyebrow">Personal Website</div>
+        <div class="hero-title">
+          <h1 id="hero-name">张明宝</h1>
+          <p class="hero-subtitle" id="hero-summary"></p>
         </div>
+        <div class="tag-list" id="hero-tags"></div>
+      </section>
+      <aside class="hero-card hero-side">
+        <h2>关键信息</h2>
+        <div class="meta-grid" id="meta-grid"></div>
+        <div class="quick-links" id="quick-links"></div>
       </aside>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="section">
-      <div class="section-header">
-        <h2>项目概况</h2>
-        <p>围绕学校与企业协同创新、技术攻关和成果转化需求，建设面向应用场景的科技小分队。</p>
+    <section class="surface section" id="about">
+      <div class="section-head">
+        <h2>个人简介</h2>
+        <p id="about-description"></p>
       </div>
-      <div class="cards">
+      <div class="intro-grid">
         <article class="card">
-          <h3>合作协议信息</h3>
-          <p>
-            已有盖章协议显示，项目采用“学校 + 企业”合作模式，
-            聚焦科技小分队建设、技术服务与成果转化落地。
-          </p>
+          <h3>研究与实践方向</h3>
+          <div class="pill-list" id="focus-list"></div>
         </article>
         <article class="card">
-          <h3>建设任务书信息</h3>
-          <p>
-            任务书样稿展示了团队建设、研究任务、成员分工、预算安排、
-            审批流程等完整申报与执行框架。
-          </p>
-        </article>
-        <article class="card">
-          <h3>页面当前定位</h3>
-          <p>
-            这是一个基础版单页网页，先把现有材料转成可视化展示内容，
-            便于后续继续扩展为正式官网或项目专题页。
-          </p>
+          <h3>核心标签</h3>
+          <ul class="bullet-list" id="core-points"></ul>
         </article>
       </div>
+      <div class="stats-grid" id="stats-grid"></div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <h2>合作单位</h2>
-        <p>根据现有材料整理，不同文件中的团队名称和企业名称并不完全一致，可在正式发布前统一校对。</p>
+    <section class="surface section" id="experience">
+      <div class="section-head">
+        <h2>工作经历</h2>
+        <p>覆盖高校管理、企业研发、教育科技与元宇宙研究等多类岗位。</p>
       </div>
-      <div class="dual">
-        <article class="panel">
-          <h3>合作协议封面信息</h3>
-          <ul>
-            <li>团队名称：地理信息技术服务科技小分队</li>
-            <li>甲方：云南开放大学</li>
-            <li>乙方：昆明墨卡托地理信息技术有限公司</li>
-            <li>签订地点：云南开放大学</li>
-            <li>协议有效期：2025 年 11 月至 2028 年 6 月</li>
-          </ul>
-        </article>
-        <article class="panel">
-          <h3>建设任务书封面信息</h3>
-          <ul>
-            <li>小分队名称：磁芯芯盾</li>
-            <li>依托部门：人工智能应用技术学院</li>
-            <li>合作企业：四川研瑞电子科技有限公司</li>
-            <li>队长：杨俊</li>
-            <li>填表日期：2025 年 12 月 5 日</li>
-          </ul>
-        </article>
-      </div>
-      <div class="note">
-        当前页面保留了两份原始材料中的关键信息，适合作为“资料汇总展示页”。如果你后面要做正式官网，
-        我可以再帮你统一成一个确定版本，只保留最终团队名称、单位名称和时间线。
-      </div>
+      <div id="experience-list"></div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <h2>建设任务</h2>
-        <p>任务书中体现了项目从技术研究、应用验证到成果沉淀的完整过程。</p>
+    <section class="surface section" id="education">
+      <div class="section-head">
+        <h2>教育背景</h2>
+        <p>艺术设计、软件工程与电子计算机工程的复合学术路径。</p>
       </div>
-      <div class="dual">
-        <article class="panel">
-          <h3>核心方向</h3>
-          <ul>
-            <li>围绕关键器件、材料与应用问题开展联合攻关。</li>
-            <li>结合企业真实需求，推动技术方案设计与验证。</li>
-            <li>形成可复制的工艺文件、检测流程与成果材料。</li>
-            <li>促进科研成果转化、平台建设与项目申报。</li>
-          </ul>
-        </article>
-        <article class="panel">
-          <h3>成员协同</h3>
-          <ul>
-            <li>校内教师负责项目统筹、技术路线设计和数据分析。</li>
-            <li>企业成员负责需求对接、应用验证和生产反馈。</li>
-            <li>团队成员分工覆盖算法优化、实验分析、工艺支撑等环节。</li>
-            <li>整体体现“产学研用”协同推进模式。</li>
-          </ul>
-        </article>
-      </div>
+      <div id="education-list"></div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <h2>阶段安排</h2>
-        <p>依据任务书中的时间节点整理为更直观的阶段流程。</p>
+    <section class="surface section" id="highlights">
+      <div class="section-head">
+        <h2>代表亮点</h2>
+        <p>从简历中提炼出的代表性成就与能力特征。</p>
       </div>
-      <div class="timeline">
-        <div class="time-step">
-          <strong>2025.11 - 2026.06</strong>
-          <span>开展配方设计、理论分析与前期技术路线论证，形成第一阶段方案。</span>
+      <div class="three-col" id="highlight-list"></div>
+    </section>
+
+    <section class="surface section" id="projects">
+      <div class="section-head">
+        <h2>代表项目与成果</h2>
+        <p>优先展示对外传播价值较高的项目、平台、专利与软著。</p>
+      </div>
+      <div class="two-col" id="project-list"></div>
+    </section>
+
+    <section class="surface section" id="awards">
+      <div class="section-head">
+        <h2>荣誉奖励</h2>
+        <p>精选教学、竞赛、人才称号与行业认可。</p>
+      </div>
+      <div id="award-list"></div>
+    </section>
+
+    <section class="surface section" id="roles">
+      <div class="section-head">
+        <h2>社会兼职</h2>
+        <p>面向职业教育、虚拟现实、数字创意、竞赛评审等领域的行业参与。</p>
+      </div>
+      <div class="three-col" id="role-list"></div>
+    </section>
+
+    <section class="surface section" id="publications">
+      <div class="section-head">
+        <h2>著作与论文</h2>
+        <p>精选图书出版与代表性论文，兼顾教育改革与技术研究方向。</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>著作</h3>
+          <div id="book-list"></div>
         </div>
-        <div class="time-step">
-          <strong>2026.07 - 2026.09</strong>
-          <span>结合企业应用场景进行验证测试，推进技术方案与生产需求匹配。</span>
-        </div>
-        <div class="time-step">
-          <strong>2026.10 - 2027.10</strong>
-          <span>形成工艺文件、检验流程、总结材料等成果，支撑项目结题与推广。</span>
+        <div class="card">
+          <h3>论文</h3>
+          <div id="paper-list"></div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <h2>经费与成果</h2>
-        <p>页面先保留你现有材料中的预算与成果信息，便于汇报展示。</p>
+    <section class="surface section" id="links">
+      <div class="section-head">
+        <h2>项目链接</h2>
+        <p>可直接展示对外案例、平台地址与线上成果。</p>
       </div>
-      <div class="highlight">
-        <div class="stat">
-          <strong>到账经费</strong>
-          <span>10 万</span>
-        </div>
-        <div class="stat">
-          <strong>学校配套</strong>
-          <span>10 万</span>
-        </div>
-        <div class="stat">
-          <strong>预算合计</strong>
-          <span>20 万</span>
-        </div>
-        <div class="stat">
-          <strong>团队人数</strong>
-          <span>10 人</span>
-        </div>
+      <div class="two-col" id="link-list"></div>
+    </section>
+
+    <section class="surface section" id="update-guide">
+      <div class="section-head">
+        <h2>后续更新方式</h2>
+        <p>这个站点已经改成“数据驱动”，以后你可以自己持续补充内容。</p>
       </div>
-      <div class="note">
-        材料中还提到成果目标、论文检索、专利、平台申报、科技奖励和成果转化等指标。
-        如果你要，我可以把这一部分继续做成单独的“量化目标”板块。
+      <div class="two-col">
+        <div class="update-box">
+          <h3>最简单的更新方法</h3>
+          <p>以后主要修改 <code>resume-data.js</code>。里面按“教育背景 / 工作经历 / 项目成果 / 荣誉奖励”等分类存放内容，新增一条数据后，网页会自动渲染出来。</p>
+          <p>改完后执行 <code>git add .</code>、<code>git commit -m "update resume"</code>、<code>git push</code>，GitHub Pages 就会自动更新。</p>
+        </div>
+        <div class="card">
+          <h3>适合后续补充的内容</h3>
+          <ul class="bullet-list">
+            <li>新增项目、横向课题、著作、论文、专利和获奖记录。</li>
+            <li>加入个人照片、学校或企业 logo、媒体报道链接。</li>
+            <li>增加英文版页面、新闻动态页或下载版 PDF 简历。</li>
+            <li>后续如果你愿意，我也可以继续帮你扩成多页面正式官网。</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="wrap">
     <div class="footer-box">
-      <h2>下一步可继续完善</h2>
-      <p>
-        这个基础版已经可以直接打开预览。后续我们可以继续加入学校 logo、项目图片、
-        更正式的单位介绍、团队成员展示、下载附件按钮，以及适合汇报的大屏展示样式。
-      </p>
+      <div id="footer-text"></div>
     </div>
   </footer>
+
+  <script src="resume-data.js"></script>
+  <script>
+    const data = window.resumeData;
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.textContent = value;
+      }
+    }
+
+    function appendHTML(id, html) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.insertAdjacentHTML("beforeend", html);
+      }
+    }
+
+    function renderPills(id, items) {
+      const el = document.getElementById(id);
+      el.innerHTML = items.map((item) => `<span class="pill">${item}</span>`).join("");
+    }
+
+    function renderListItems(id, items) {
+      const el = document.getElementById(id);
+      el.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
+    }
+
+    function render() {
+      document.title = `${data.profile.name} | ${data.profile.title}`;
+      setText("nav-name", data.profile.name);
+      setText("hero-eyebrow", data.profile.eyebrow);
+      setText("hero-name", data.profile.name);
+      setText("hero-summary", data.profile.heroSummary);
+      setText("about-description", data.profile.about);
+      setText("footer-text", data.profile.footer);
+
+      appendHTML(
+        "hero-tags",
+        data.profile.tags.map((item) => `<span class="tag">${item}</span>`).join("")
+      );
+
+      appendHTML(
+        "meta-grid",
+        data.profile.meta.map((item) => `
+          <div class="meta-item">
+            <strong>${item.label}</strong>
+            <span>${item.value}</span>
+          </div>
+        `).join("")
+      );
+
+      appendHTML(
+        "quick-links",
+        data.profile.quickLinks.map((item) => `
+          <a class="quick-link" href="${item.href}" target="_blank" rel="noreferrer">
+            <span>${item.label}</span>
+            <span>${item.value}</span>
+          </a>
+        `).join("")
+      );
+
+      renderPills("focus-list", data.focusAreas);
+      renderListItems("core-points", data.corePoints);
+
+      appendHTML(
+        "stats-grid",
+        data.stats.map((item) => `
+          <div class="stat-box">
+            <strong>${item.label}</strong>
+            <span>${item.value}</span>
+          </div>
+        `).join("")
+      );
+
+      appendHTML(
+        "experience-list",
+        data.experience.map((item) => `
+          <article class="timeline-item">
+            <div class="timeline-top">
+              <div class="timeline-title">${item.role}</div>
+              <div class="timeline-meta">${item.period}</div>
+            </div>
+            <div class="entry-subtitle">${item.organization}</div>
+            <ul class="bullet-list">
+              ${item.points.map((point) => `<li>${point}</li>`).join("")}
+            </ul>
+          </article>
+        `).join("")
+      );
+
+      appendHTML(
+        "education-list",
+        data.education.map((item) => `
+          <article class="entry-item">
+            <div class="entry-top">
+              <div class="entry-title">${item.school}</div>
+              <div class="entry-meta">${item.period}</div>
+            </div>
+            <div class="entry-subtitle">${item.degree}</div>
+            <div class="muted">${item.note}</div>
+          </article>
+        `).join("")
+      );
+
+      appendHTML(
+        "highlight-list",
+        data.highlights.map((item) => `
+          <article class="card">
+            <h3>${item.title}</h3>
+            <p>${item.text}</p>
+          </article>
+        `).join("")
+      );
+
+      appendHTML(
+        "project-list",
+        data.projects.map((item) => `
+          <article class="achievement-item">
+            <div class="achievement-top">
+              <div class="achievement-title">${item.title}</div>
+              <div class="achievement-meta">${item.year}</div>
+            </div>
+            <div class="entry-subtitle">${item.meta}</div>
+            <div class="muted">${item.text}</div>
+          </article>
+        `).join("")
+      );
+
+      appendHTML(
+        "award-list",
+        data.awards.map((item) => `
+          <article class="achievement-item">
+            <div class="achievement-top">
+              <div class="achievement-title">${item.title}</div>
+              <div class="achievement-meta">${item.year}</div>
+            </div>
+            <div class="muted">${item.text}</div>
+          </article>
+        `).join("")
+      );
+
+      appendHTML(
+        "role-list",
+        data.roles.map((item) => `
+          <article class="card">
+            <h3>${item.title}</h3>
+            <p>${item.text}</p>
+          </article>
+        `).join("")
+      );
+
+      appendHTML(
+        "book-list",
+        data.books.map((item) => `
+          <article class="entry-item">
+            <div class="entry-top">
+              <div class="entry-title">${item.title}</div>
+              <div class="entry-meta">${item.year}</div>
+            </div>
+            <div class="muted">${item.meta}</div>
+          </article>
+        `).join("")
+      );
+
+      appendHTML(
+        "paper-list",
+        data.papers.map((item) => `
+          <article class="entry-item">
+            <div class="entry-top">
+              <div class="entry-title">${item.title}</div>
+              <div class="entry-meta">${item.year}</div>
+            </div>
+            <div class="muted">${item.meta}</div>
+          </article>
+        `).join("")
+      );
+
+      appendHTML(
+        "link-list",
+        data.links.map((item) => `
+          <article class="link-card">
+            <h3>${item.title}</h3>
+            <p class="muted">${item.text}</p>
+            <a href="${item.href}" target="_blank" rel="noreferrer">${item.href}</a>
+          </article>
+        `).join("")
+      );
+    }
+
+    render();
+  </script>
 </body>
 </html>
